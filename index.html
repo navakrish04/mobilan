@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mobilan — Instant Money Transfers</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#0a0a0f;
+  --white:#f5f4f0;
+  --accent:#00e5a0;
+  --accent2:#7b5cfa;
+  --mid:#1a1a24;
+  --border:rgba(255,255,255,0.08);
+  --text-muted:rgba(245,244,240,0.5);
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 48px;
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  background:rgba(10,10,15,0.8);
+}
+.logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;font-size:22px;
+  letter-spacing:-0.5px;
+}
+.logo span{color:var(--accent);}
+nav a{
+  color:var(--text-muted);
+  text-decoration:none;font-size:14px;
+  transition:color 0.2s;
+}
+nav a:hover{color:var(--white);}
+.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-cta{
+  background:var(--accent);
+  color:var(--black)!important;
+  padding:8px 20px;
+  border-radius:100px;
+  font-weight:500;
+  font-size:13px!important;
+  transition:opacity 0.2s!important;
+}
+.nav-cta:hover{opacity:0.85;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;
+  padding:120px 24px 80px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,229,160,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(123,92,250,0.1) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,229,160,0.1);
+  border:1px solid rgba(0,229,160,0.25);
+  color:var(--accent);
+  padding:6px 16px;border-radius:100px;
+  font-size:13px;font-weight:500;
+  margin-bottom:28px;
+  animation:fadeUp 0.6s ease both;
+}
+.hero-badge span{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);
+  display:inline-block;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(42px,7vw,88px);
+  font-weight:800;
+  line-height:1.0;
+  letter-spacing:-2px;
+  margin-bottom:24px;
+  animation:fadeUp 0.6s 0.1s ease both;
+}
+h1 .line2{
+  display:block;
+  background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:18px;color:var(--text-muted);
+  max-width:520px;
+  margin-bottom:40px;
+  animation:fadeUp 0.6s 0.2s ease both;
+}
+.hero-actions{
+  display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp 0.6s 0.3s ease both;
+}
+.btn-primary{
+  background:var(--accent);
+  color:var(--black);
+  padding:14px 32px;
+  border-radius:100px;
+  font-weight:600;font-size:15px;
+  text-decoration:none;
+  transition:transform 0.2s,opacity 0.2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{transform:translateY(-2px);opacity:0.9;}
+.btn-ghost{
+  border:1px solid var(--border);
+  color:var(--white);
+  padding:14px 32px;
+  border-radius:100px;
+  font-size:15px;
+  text-decoration:none;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.3);transform:translateY(-2px);}
+
+.hero-stats{
+  display:flex;gap:48px;margin-top:64px;
+  animation:fadeUp 0.6s 0.4s ease both;
+}
+.stat{text-align:center;}
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:32px;font-weight:700;
+  color:var(--accent);
+}
+.stat-label{font-size:13px;color:var(--text-muted);}
+
+/* ── FEATURES ── */
+.section{padding:100px 24px;}
+.container{max-width:1100px;margin:0 auto;}
+.section-label{
+  font-size:12px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:16px;
+}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(32px,4vw,52px);
+  font-weight:700;letter-spacing:-1px;
+  margin-bottom:16px;
+}
+.section-sub{color:var(--text-muted);font-size:17px;max-width:500px;}
+
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:60px;
+}
+.feature-card{
+  background:var(--black);
+  padding:40px 36px;
+  transition:background 0.3s;
+  position:relative;
+}
+.feature-card:hover{background:var(--mid);}
+.feature-icon{
+  width:48px;height:48px;
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  margin-bottom:20px;
+}
+.icon-green{background:rgba(0,229,160,0.12);}
+.icon-purple{background:rgba(123,92,250,0.12);}
+.icon-blue{background:rgba(59,130,246,0.12);}
+.feature-card h3{
+  font-family:'Syne',sans-serif;
+  font-size:20px;font-weight:700;
+  margin-bottom:10px;
+}
+.feature-card p{color:var(--text-muted);font-size:15px;line-height:1.6;}
+
+/* ── HOW IT WORKS ── */
+.how-section{background:var(--mid);padding:100px 24px;}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:40px;margin-top:60px;
+}
+.step{position:relative;padding-left:0;}
+.step-num{
+  font-family:'Syne',sans-serif;
+  font-size:64px;font-weight:800;
+  color:rgba(0,229,160,0.1);
+  line-height:1;margin-bottom:16px;
+}
+.step h3{
+  font-family:'Syne',sans-serif;
+  font-size:18px;font-weight:700;margin-bottom:8px;
+}
+.step p{color:var(--text-muted);font-size:14px;}
+
+/* ── ROLES ── */
+.roles-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;margin-top:60px;
+}
+.role-card{
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:36px;
+  transition:border-color 0.3s,transform 0.3s;
+}
+.role-card:hover{border-color:rgba(0,229,160,0.3);transform:translateY(-4px);}
+.role-tag{
+  display:inline-block;
+  padding:4px 12px;border-radius:100px;
+  font-size:12px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:16px;
+}
+.tag-green{background:rgba(0,229,160,0.1);color:var(--accent);}
+.tag-purple{background:rgba(123,92,250,0.1);color:#a78bfa;}
+.tag-blue{background:rgba(59,130,246,0.1);color:#60a5fa;}
+.role-card h3{
+  font-family:'Syne',sans-serif;
+  font-size:22px;font-weight:700;margin-bottom:12px;
+}
+.role-card ul{list-style:none;padding:0;}
+.role-card ul li{
+  color:var(--text-muted);font-size:14px;
+  padding:6px 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.role-card ul li:last-child{border-bottom:none;}
+.role-card ul li::before{content:"→";color:var(--accent);font-size:12px;}
+
+/* ── CTA ── */
+.cta-section{
+  padding:100px 24px;text-align:center;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(0,229,160,0.08) 0%, transparent 70%);
+}
+.cta-section h2{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(36px,5vw,64px);
+  font-weight:800;letter-spacing:-1.5px;
+  margin-bottom:20px;
+}
+.cta-section p{
+  color:var(--text-muted);font-size:18px;
+  max-width:480px;margin:0 auto 40px;
+}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);
+  padding:40px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;font-size:18px;
+}
+.footer-logo span{color:var(--accent);}
+footer p{color:var(--text-muted);font-size:13px;}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{color:var(--text-muted);font-size:13px;text-decoration:none;}
+.footer-links a:hover{color:var(--white);}
+
+/* ── APP BADGE ── */
+.app-badges{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap;}
+.app-badge{
+  display:flex;align-items:center;gap:10px;
+  border:1px solid var(--border);
+  border-radius:12px;padding:12px 20px;
+  text-decoration:none;color:var(--white);
+  transition:border-color 0.2s,transform 0.2s;
+  min-width:160px;
+}
+.app-badge:hover{border-color:rgba(0,229,160,0.4);transform:translateY(-2px);}
+.app-badge-icon{font-size:24px;}
+.app-badge-text{font-size:11px;color:var(--text-muted);}
+.app-badge-name{font-size:15px;font-weight:600;display:block;margin-top:2px;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:16px 20px;}
+  .nav-links{display:none;}
+  .hero-stats{gap:24px;}
+  .stat-num{font-size:24px;}
+  footer{flex-direction:column;text-align:center;padding:32px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Mobi<span>lan</span></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#roles">For your team</a>
+    <a href="#download" class="nav-cta">Download App</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge"><span></span> Trusted Money Transfer Platform</div>
+  <h1>Transfer Money<br><span class="line2">Instantly & Safely</span></h1>
+  <p class="hero-sub">Mobilan empowers retailers and distributors to send money anywhere in India via DMT and UPI — fast, secure, and reliable.</p>
+  <div class="hero-actions">
+    <a href="#download" class="btn-primary">⬇ Download App</a>
+    <a href="#features" class="btn-ghost">Learn More</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">₹25K</div>
+      <div class="stat-label">Per DMT Transfer</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">₹50K</div>
+      <div class="stat-label">Per UPI Transfer</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3-Tier</div>
+      <div class="stat-label">Agent Network</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <p class="section-label reveal">Core Features</p>
+    <h2 class="section-title reveal">Everything you need<br>to move money</h2>
+    <p class="section-sub reveal">Built specifically for India's fintech ecosystem with full IMPS, NEFT and UPI support.</p>
+    <div class="features-grid reveal">
+      <div class="feature-card">
+        <div class="feature-icon icon-green">🏦</div>
+        <h3>DMT Transfers</h3>
+        <p>Send money directly to any bank account across India using IMPS and NEFT. Real-time confirmation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-purple">⚡</div>
+        <h3>UPI Payments</h3>
+        <p>Instant UPI transfers to any VPA. Validate UPI IDs before sending. Zero-error transfers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-blue">💰</div>
+        <h3>Commission Engine</h3>
+        <p>Automated commission calculation and payout for every successful transaction in the network.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-green">📋</div>
+        <h3>Transaction History</h3>
+        <p>Complete audit trail with reference numbers, statuses and downloadable reports for compliance.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-purple">👥</div>
+        <h3>Team Management</h3>
+        <p>Add and manage retailers and distributors. Load wallets, set limits and monitor activity.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-blue">🔒</div>
+        <h3>Secure & Encrypted</h3>
+        <p>Bank-grade security with JWT authentication, rate limiting and end-to-end encryption.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="container">
+    <p class="section-label reveal">How It Works</p>
+    <h2 class="section-title reveal">Simple. Fast. Reliable.</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Login Securely</h3>
+        <p>Retailers and distributors log in with their registered mobile number and password.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3>Add Beneficiary</h3>
+        <p>Add the recipient's bank account or UPI ID. Verified instantly before saving.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3>Enter Amount</h3>
+        <p>Enter the transfer amount within your allowed daily limits. Charges shown upfront.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h3>Money Delivered</h3>
+        <p>Transfer processed in seconds. Reference number generated. Commission credited automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="section" id="roles">
+  <div class="container">
+    <p class="section-label reveal">User Roles</p>
+    <h2 class="section-title reveal">Built for your<br>entire network</h2>
+    <div class="roles-grid">
+      <div class="role-card reveal">
+        <span class="role-tag tag-green">Retailer</span>
+        <h3>Field Agent</h3>
+        <ul>
+          <li>DMT transfers up to ₹25,000</li>
+          <li>UPI transfers up to ₹50,000</li>
+          <li>Manage beneficiaries</li>
+          <li>View transaction history</li>
+          <li>Earn commissions per transfer</li>
+        </ul>
+      </div>
+      <div class="role-card reveal">
+        <span class="role-tag tag-purple">Distributor</span>
+        <h3>Area Manager</h3>
+        <ul>
+          <li>Higher transfer limits</li>
+          <li>Add and manage retailers</li>
+          <li>Load retailer wallets</li>
+          <li>View team performance</li>
+          <li>Commission on team transfers</li>
+        </ul>
+      </div>
+      <div class="role-card reveal">
+        <span class="role-tag tag-blue">Admin</span>
+        <h3>Super Admin</h3>
+        <ul>
+          <li>Full network visibility</li>
+          <li>Manage all distributors</li>
+          <li>Set commission rates</li>
+          <li>System-wide reports</li>
+          <li>Configure transfer limits</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD CTA -->
+<section class="cta-section" id="download">
+  <div class="container">
+    <h2 class="reveal">Start transferring<br>money today</h2>
+    <p class="reveal">Download Mobilan on Android and start processing transfers for your customers instantly.</p>
+    <div class="app-badges reveal">
+      <a href="#" class="app-badge">
+        <div class="app-badge-icon">🤖</div>
+        <div>
+          <div class="app-badge-text">GET IT ON</div>
+          <span class="app-badge-name">Google Play</span>
+        </div>
+      </a>
+      <a href="#" class="app-badge">
+        <div class="app-badge-icon">📲</div>
+        <div>
+          <div class="app-badge-text">DOWNLOAD</div>
+          <span class="app-badge-name">Direct APK</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mobi<span>lan</span></div>
+  <p>© 2025 Mobilan. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
